@@ -156,8 +156,10 @@ func (c *CookieLogin) Start(ctx context.Context) (*bridgev2.LoginStep, error) {
 					Pattern: `\bJSESSIONID=[^;]+`,
 				},
 				{
-					ID:       CookieLoginXLITrackField,
-					Required: true,
+					ID: CookieLoginXLITrackField,
+					// Optional: the Mestra extension sends only cookies, and
+					// NewClient falls back to a default x-li-track.
+					Required: false,
 					Sources: []bridgev2.LoginCookieFieldSource{
 						{
 							Type:            bridgev2.LoginCookieTypeRequestHeader,
@@ -168,8 +170,9 @@ func (c *CookieLogin) Start(ctx context.Context) (*bridgev2.LoginStep, error) {
 					Pattern: "clientVersion",
 				},
 				{
-					ID:       CookieLoginXLIPageInstanceField,
-					Required: true,
+					ID: CookieLoginXLIPageInstanceField,
+					// Optional, see CookieLoginXLITrackField.
+					Required: false,
 					Sources: []bridgev2.LoginCookieFieldSource{
 						{
 							Type:            bridgev2.LoginCookieTypeRequestHeader,
